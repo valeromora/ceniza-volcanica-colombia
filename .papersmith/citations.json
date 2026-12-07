@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "ideas": {
+    "problem:central": [
+      {
+        "id": "10.30909/vol/jvso2431",
+        "why": "Shows that non-standardized particle datasets hinder cross-episode and cross-volcano generalization.",
+        "quote": "limits the intercomparison and thus generalization between eruptive episodes within and between volcanoes."
+      },
+      {
+        "id": "10.1038/s41597-025-04942-9",
+        "why": "Highlights the difficulty of reproducible ash classification across diverse eruptions and volcanoes.",
+        "quote": "given the large variety of textures, colors, and shapes of particles from different eruptions and volcanoes it is challenging to classify them in a reproducible and systematic manner."
+      }
+    ],
+    "cause:DC1": [
+      {
+        "id": "10.30909/vol/jvso2431",
+        "why": "Documents that ash datasets from different research groups lack standardized comparability.",
+        "quote": "datasets produced by different research groups are often difficult or not possible to compare"
+      },
+      {
+        "id": "10.1029/2024JD043283",
+        "why": "Shows heterogeneity between 2D silhouette optical measurements and 3D imaging modalities.",
+        "quote": "Traditionally, the analysis of ash particles' morphology has relied on quantitative non‐dimensional parameters, primarily derived from their 2D silhouette projected area"
+      }
+    ],
+    "cause:DC2": [
+      {
+        "id": "10.1007/s00445-023-01695-4",
+        "why": "Explains that diagnostic particle criteria vary with magma and eruptive style, creating labeling ambiguity.",
+        "quote": "Diagnostic observations vary depending on the magma composition and the style of eruption, which leads to ambiguities in assigning a given particle to a given class."
+      },
+      {
+        "id": "10.1038/s41597-025-04942-9",
+        "why": "Illustrates that open datasets provide particle-component labels rather than phase-level fragmentation mechanisms.",
+        "quote": "classification label with the particle type (free-crystal, altered material, juvenile or lithic)."
+      }
+    ],
+    "cause:DC3": [
+      {
+        "id": "10.1007/s00445-023-01695-4",
+        "why": "Shows that without standardized rules, observer-dependent interpretations introduce bias.",
+        "quote": "there is no standardized methodology for particle classification, and thus different observers may infer different interpretations."
+      },
+      {
+        "id": "10.30909/vol/jvso2431",
+        "why": "Supports adding an explicit OOD reliability check to avoid overconfident predictions outside training coverage.",
+        "quote": "a pre-classification check that evaluates whether uploaded images are similar to the training set using an Out-of-Distribution (OOD) method"
+      }
+    ],
+    "pillar:P1": [
+      {
+        "id": "10.30909/vol/jvso2431",
+        "why": "Demonstrates an open, filterable ash repository linking particle images to volcanoes and eruptive styles.",
+        "quote": "developed the Volcanic Ash DataBase (VolcAshDB), an open repository of ash-particle data accessible through a web platform"
+      },
+      {
+        "id": "10.1038/s41597-025-04942-9",
+        "why": "Provides precedent for curating multi-sample, multi-volcano particle imagery with standardized attributes.",
+        "quote": "present an open access repository-hosted dataset of 11,808 particles from 53 samples across 13 volcanoes."
+      }
+    ],
+    "pillar:P2": [
+      {
+        "id": "10.3389/feart.2023.1153288",
+        "why": "Supports aggregating granulometric and morphological analyses across multiple samples to infer fragmentation mechanisms.",
+        "quote": "We used detailed field observations as well as granulometric and morphological analysis of 100 samples from two proximal sections to assess the eruption style and fragmentation mechanism."
+      },
+      {
+        "id": "10.1029/2024JD043283",
+        "why": "Supports extracting quantitative 2D/3D morphological parameters for ML-based ash process classification.",
+        "quote": "segmented phase maps from the reconstructed holograms can be used to derive both 2D and 3D phase‐based morphological parameters for individual ash particles"
+      }
+    ],
+    "pillar:P3": [
+      {
+        "id": "10.30909/vol/jvso2431",
+        "why": "Demonstrates an open web classification service designed for low prior user knowledge with reliability checks.",
+        "quote": "provide a service for semi-automatic ash particle classification that requires small prior user knowledge"
+      },
+      {
+        "id": "10.1038/s41597-025-04942-9",
+        "why": "Supports open-access community dissemination and standardization of volcanic ash resources.",
+        "quote": "encourage the volcano community to contribute towards standardizing volcanic ash classification."
+      }
+    ],
+    "hypothesis:H1": [
+      {
+        "id": "10.1007/s00445-023-01695-4",
+        "why": "Supports standardized curation protocols to minimize observer-to-observer disagreement.",
+        "quote": "train Machine Learning models to automatically classify particles and minimize observer biases."
+      },
+      {
+        "id": "10.30909/vol/jvso2431",
+        "why": "Shows that standardized repositories support objective, reproducible classification across observers.",
+        "quote": "used it to build machine-learning classifiers for more objective and reproducible classification."
+      }
+    ],
+    "hypothesis:H2": [
+      {
+        "id": "10.30909/vol/jvso2431",
+        "why": "Reports macro-F1 evaluation on held-out multi-volcano particle images as a quantitative ML benchmark.",
+        "quote": "We evaluated the classifier on 600 new multi-focused binocular particle images from five volcanoes. The model yielded an average macro F1-score of 0.86."
+      },
+      {
+        "id": "10.3389/feart.2023.1153288",
+        "why": "Shows that size- and sample-spanning shape measurements are needed to track fragmentation processes.",
+        "quote": "Size-correlated shape parameters show that shape data across a wide size range are needed to accurately track grain shapes."
+      }
+    ],
+    "hypothesis:H3": [
+      {
+        "id": "10.30909/vol/jvso2431",
+        "why": "Its low-prior-knowledge classification service motivates testing whether the educational tool is usable and improves concepts; it does not prove either outcome.",
+        "quote": "provide a service for semi-automatic ash particle classification that requires small prior user knowledge"
+      },
+      {
+        "id": "10.1038/s41597-025-04942-9",
+        "why": "Its explicit community-contribution aim supports testing educational transfer with the volcano community, not presuming learning gains.",
+        "quote": "encourage the volcano community to contribute towards standardizing volcanic ash classification."
+      }
+    ],
+    "layer:Layer 1: Provenance & Conservative Curation": [
+      {
+        "id": "10.1130/GES01337.1",
+        "why": "Grounds conservative labeling that preserves inconclusive deposits rather than forcing unverified classes.",
+        "quote": "accept that for many deposits it may not be possible with present knowledge to make a conclusive determination"
+      },
+      {
+        "id": "10.1038/s41597-025-04942-9",
+        "why": "Provides a multi-sample, multi-volcano repository model for particle provenance and metadata.",
+        "quote": "present an open access repository-hosted dataset of 11,808 particles from 53 samples across 13 volcanoes."
+      },
+      {
+        "id": "10.1007/s00445-023-01695-4",
+        "why": "Demonstrates explicit provenance metadata and standardized petrographic feature extraction.",
+        "quote": "For each particle image, we quantitatively extracted 33 features of shape, texture, and color, and petrographically classified each particle"
+      }
+    ],
+    "layer:Layer 2: Hierarchical Morphometric Aggregation": [
+      {
+        "id": "10.1016/j.jvolgeores.2017.12.001",
+        "why": "Grounds combining multiple 2D contour shape descriptors to distinguish fragmentation regimes.",
+        "quote": "analyzed the shape of volcanic ash particles through a combination of (1) traditional shape descriptors such as solidity, convexity, axial ratio and form factor"
+      },
+      {
+        "id": "10.1016/j.grj.2015.09.001",
+        "why": "Shows that bounded 2D shape parameters capture morphological variance and vary by imaging technique.",
+        "quote": "four shape parameters – solidity, convexity, axial ratio, and form factor – can effectively account for the morphological variance within most ash samples."
+      },
+      {
+        "id": "10.3389/feart.2023.1153288",
+        "why": "Supports aggregating multi-sample particle morphology to characterize phase/deposit mechanisms.",
+        "quote": "We used detailed field observations as well as granulometric and morphological analysis of 100 samples from two proximal sections to assess the eruption style and fragmentation mechanism."
+      }
+    ],
+    "layer:Layer 3: Calibrated Inference & Grouped Evaluation": [
+      {
+        "id": "10.1130/GES01337.1",
+        "why": "Justifies probabilistic balance-of-evidence reasoning instead of treating single traits as diagnostic.",
+        "quote": "none of these criteria is entirely diagnostic, so deposit features are also considered"
+      },
+      {
+        "id": "10.1038/s41598-018-26200-2",
+        "why": "Precedent for sample-averaged class probabilities to represent mixed/complex ash without forced categories.",
+        "quote": "Clustering of samples by the averaged probabilities and the intensity is consistent with the eruption type."
+      },
+      {
+        "id": "10.22541/essoar.169447359.93026994/v1",
+        "why": "Highlights the gap between within-volcano and cross-volcano generalization requiring grouped evaluation.",
+        "quote": "it is likely that classification for a given volcano is more accurate than between volcanoes."
+      }
+    ],
+    "layer:Layer 4: Open Tool & Educational Transfer": [
+      {
+        "id": "10.30909/vol/jvso2431",
+        "why": "Models an open web service that exposes probabilities and OOD checks to help users interpret predictions.",
+        "quote": "The pre-classification check adds a reliability layer by identifying uploads that fall outside the range covered by the training images, helping users interpret predictions."
+      },
+      {
+        "id": "10.1007/s00445-022-01557-5",
+        "why": "Contextualizes societal and environmental ashfall impacts motivating accessible community knowledge transfer.",
+        "quote": "immediate to long-term effects (e.g. water and air pollution, soil fertilization) and consequences (e.g. environmental, economic, social) associated with ashfall."
+      }
+    ],
+    "equation:1": [
+      {
+        "id": "10.1130/GES01337.1",
+        "why": "Grounds separating inconclusive units (U_amb) from assignable mechanism labels (U_asig) in Eq. 1.",
+        "quote": "accept that for many deposits it may not be possible with present knowledge to make a conclusive determination"
+      },
+      {
+        "id": "10.1007/s00445-023-01695-4",
+        "why": "Motivates measuring inter-observer consistency (Krippendorff alpha) when multiple experts review samples.",
+        "quote": "there is no standardized methodology for particle classification, and thus different observers may infer different interpretations."
+      }
+    ],
+    "equation:2": [
+      {
+        "id": "10.1016/j.grj.2015.09.001",
+        "why": "Supports restricting Eq. 2 base descriptors to modality-comparable 2D projected shape parameters.",
+        "quote": "compare shape measurements from different imaging techniques, including cross-sectional (2-D) and projected area images, and discuss their respective applications."
+      },
+      {
+        "id": "10.1016/j.jvolgeores.2017.12.001",
+        "why": "Supports combining multiple shape descriptors across samples to separate hydrothermal and magmatic origins.",
+        "quote": "Clear differences between dense/blocky particles from hydrothermal or dome explosions and vesicular particles produced by the fragmentation of gas-bearing molten magma are well highlighted by conventional shape descriptors"
+      },
+      {
+        "id": "10.31527/analesafa.2020.31.1.23",
+        "why": "Supports quantitative shape parameterization for fragmentation-mechanism classification.",
+        "quote": "A morphological, textural and granulometric 2D and 3D characterization is developed through the calculation of shape and size parameters along with a classification according to the fragmentation mechanism of the eruptive process."
+      }
+    ],
+    "equation:3": [
+      {
+        "id": "10.1130/GES01337.1",
+        "why": "Grounds probabilistic abstention (Eq. 3) when positive evidence does not exceed confidence threshold tau.",
+        "quote": "we must consider the bal ance of probabilities based on positive evidence only, and accept that for many deposits it may not be possible with present knowledge to make a conclusive determination"
+      },
+      {
+        "id": "10.1038/s41598-018-26200-2",
+        "why": "Supports probabilistic outputs for complex/mixed shapes without forcing a single label.",
+        "quote": "classify complex shapes in nature without categorizing forcibly and without the need for shape parameters"
+      },
+      {
+        "id": "10.30909/vol/jvso2431",
+        "why": "Supports combining calibrated probabilities with reliability abstention on uncertain/OOD inputs.",
+        "quote": "an automatic classification into the main particle types using probabilities."
+      }
+    ],
+    "equation:4": [
+      {
+        "id": "10.22541/essoar.169447359.93026994/v1",
+        "why": "Establishes macro F1-score as the primary multi-class metric for ash classification.",
+        "quote": "We find that the XGBoost has an overall classification accuracy of 0.77 ( macro F1‐score )"
+      },
+      {
+        "id": "10.30909/vol/jvso2431",
+        "why": "Uses average macro F1-score across held-out multi-volcano test sets as primary evaluation metric.",
+        "quote": "The model yielded an average macro F1-score of 0.86."
+      }
+    ],
+    "equation:5": [
+      {
+        "id": "10.30909/vol/jvso2431",
+        "why": "The evaluated user-facing classifier and prediction-interpretation aid motivate measuring usability rather than assuming it.",
+        "quote": "The pre-classification check adds a reliability layer by identifying uploads that fall outside the range covered by the training images, helping users interpret predictions."
+      },
+      {
+        "id": "10.1038/s41597-025-04942-9",
+        "why": "The open repository's community-standardization aim supports evaluating educational transfer; it does not prescribe the proposal's pre/post or SUS measures.",
+        "quote": "encourage the volcano community to contribute towards standardizing volcanic ash classification."
+      }
+    ]
+  }
+}
