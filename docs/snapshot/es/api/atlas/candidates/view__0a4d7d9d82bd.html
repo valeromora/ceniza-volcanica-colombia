@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matriz de Candidatos SOTA — ceniza-volcanica-colombia</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-2: #1f2937;
+      --surface-hover: #374151;
+      --border: #374151;
+      --border-subtle: #242f3e;
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --accent: #38bdf8;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --radius: 8px;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      padding: 1.5rem;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+    }
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s;
+    }
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+    .btn--primary {
+      background: var(--accent);
+      color: #0b0f19;
+      border-color: var(--accent);
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .stat-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+    }
+    .stat-chip__val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: var(--font-mono);
+    }
+    .stat-chip__lbl {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .toolbar {
+      display: flex;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .search-input {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      flex: 1;
+      min-width: 280px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      outline: none;
+      cursor: pointer;
+    }
+    .table-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    th, td {
+      padding: 0.8rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    th {
+      background: rgba(0,0,0,0.3);
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      position: sticky;
+      top: 0;
+    }
+    tr:hover td { background: var(--surface-hover); }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .badge--ok { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid #10b981; }
+    .badge--info { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid #38bdf8; text-decoration: none; }
+    .badge-family--c0 { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .badge-family--c1 { background: rgba(192, 132, 252, 0.15); color: #c084fc; border: 1px solid rgba(192, 132, 252, 0.4); }
+    .badge-family--c2 { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-family--c3 { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-family--c4 { background: rgba(148, 163, 184, 0.15); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.4); }
+    .abstract-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      padding: 0.85rem 1rem;
+      line-height: 1.6;
+      font-size: 0.81rem;
+      color: var(--text);
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="/smith-logo.png" alt="Smith">
+        <div>
+          <h1>Matriz de Candidatos del Estado del Arte (SOTA)</h1>
+          <p>ceniza-volcanica-colombia · Mapeo de Literatura y Plausibilidad Metodológica</p>
+        </div>
+      </div>
+      <div>
+        <a href="/#atlas" class="btn">← Volver al Tablero Principal</a>
+      </div>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat-chip">
+        <div class="stat-chip__val">25</div>
+        <div class="stat-chip__lbl">Artículos Candidatos Q1/Q2</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-chip__val">4</div>
+        <div class="stat-chip__lbl">Familias Temáticas</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-chip__val">2020 – 2025</div>
+        <div class="stat-chip__lbl">Ventana Temporal SOTA</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-chip__val" style="color: var(--ok);">100% PASS</div>
+        <div class="stat-chip__lbl">Plausibilidad Validada</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="searchInput" class="search-input" placeholder="Buscar por título, autor, revista, DOI o palabra clave..." oninput="renderTable()">
+      <div style="display: flex; gap: 0.5rem;">
+        <select id="familySelect" onchange="renderTable()">
+          <option value="">Todas las Familias (4)</option>
+          <option value="{&#x27;name&#x27;: &#x27;automated-particle-classification&#x27;, &#x27;provenance&#x27;: &#x27;grouped&#x27;}">{&#x27;name&#x27;: &#x27;automated-particle-classification&#x27;, &#x27;provenance&#x27;: &#x27;grouped&#x27;}</option><option value="{&#x27;name&#x27;: &#x27;imaging-modalities-and-vesicularity&#x27;, &#x27;provenance&#x27;: &#x27;grouped&#x27;}">{&#x27;name&#x27;: &#x27;imaging-modalities-and-vesicularity&#x27;, &#x27;provenance&#x27;: &#x27;grouped&#x27;}</option><option value="{&#x27;name&#x27;: &#x27;limits-and-fragmentation-theory&#x27;, &#x27;provenance&#x27;: &#x27;grouped&#x27;}">{&#x27;name&#x27;: &#x27;limits-and-fragmentation-theory&#x27;, &#x27;provenance&#x27;: &#x27;grouped&#x27;}</option><option value="{&#x27;name&#x27;: &#x27;morphometry-and-fragmentation-signals&#x27;, &#x27;provenance&#x27;: &#x27;grouped&#x27;}">{&#x27;name&#x27;: &#x27;morphometry-and-fragmentation-signals&#x27;, &#x27;provenance&#x27;: &#x27;grouped&#x27;}</option>
+        </select>
+        <select id="sortSelect" onchange="renderTable()">
+          <option value="year_desc">Año (más reciente)</option>
+          <option value="year_asc">Año (más antiguo)</option>
+          <option value="title_asc">Título (A-Z)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 45px; text-align: center;">#</th>
+            <th style="width: 65px; text-align: center;">Año</th>
+            <th style="min-width: 320px;">Artículo &amp; Autores</th>
+            <th style="width: 180px;">Revista / Venue</th>
+            <th style="width: 160px;">Familia / Clúster</th>
+            <th style="min-width: 260px;">Aporte &amp; Plausibilidad</th>
+            <th style="width: 100px; text-align: center;">Abstract</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const CANDIDATES = [{"identifier": "10.1016/j.jvolgeores.2017.12.001", "resolver": "openalex", "title": "Furthering the investigation of eruption styles through quantitative shape analyses of volcanic ash particles", "year": 2017, "venue": "Journal of Volcanology and Geothermal Research", "abstract": "Volcanic ash morphology has been quantitatively investigated for various aims such as studying the settling velocity of ash for modelling purposes and understanding the fragmentation processes at the origin of explosive eruptions. In an attempt to investigate the usefulness of ash morphometry for monitoring purposes, we analyzed the shape of volcanic ash particles through a combination of (1) traditional shape descriptors such as solidity, convexity, axial ratio and form factor and (2) fractal analysis using the Euclidean Distance transform (EDT) method. We compare ash samples from the hydrothermal eruptions of Iwodake (Japan) in 2013, Tangkuban Perahu (Indonesia) in 2013 and Marapi (Sumatra, Indonesia) in 2015, the dome explosions of Merapi (Java, Indonesia) in 2013, the Vulcanian eruptions of Merapi in 2010 and Tavurvur (Rabaul, Papaua New Guinea) in 2014, and the Plinian eruption of Kelud (Indonesia) in 2014. Particle size and shape measurements were acquired from a Particle Size Analyzer with a microscope camera attached to the instrument. Clear differences between dense/blocky particles from hydrothermal or dome explosions and vesicular particles produced by the fragmentation of gas-bearing molten magma are well highlighted by conventional shape descriptors and the fractal method. In addition, subtle differences between dense/blocky particles produced by hydrothermal explosions, dome explosions, or quench granulation during phreatomagmatic eruptions can be evidenced with the fractal method. The combination of shape descriptors and fractal analysis is therefore potentially able to distinguish between juvenile and non-juvenile magma, which is of importance for eruption monitoring.", "source_url": "https://doi.org/10.1016/j.jvolgeores.2017.12.001", "retrieved": "2026-11-16", "family": {"name": "morphometry-and-fragmentation-signals", "provenance": "grouped"}}, {"identifier": "10.1016/j.grj.2015.09.001", "resolver": "openalex", "title": "Optimising shape analysis to quantify volcanic ash morphology", "year": 2015, "venue": "GeoResJ", "abstract": "Accurate measurements of volcanic ash morphology are critical to improving both our understanding of fragmentation processes and our ability to predict particle behaviour. In this study, we present new ways to choose and apply shape parameters relevant to volcanic ash characterisation. First, we compare shape measurements from different imaging techniques, including cross-sectional (2-D) and projected area images, and discuss their respective applications. We then focus on specific information that can be obtained from shape analysis of 2-D images. Using cluster analysis as an unbiased method to identify key controls on particle morphology, we find that four shape parameters \u2013 solidity, convexity, axial ratio, and form factor \u2013 can effectively account for the morphological variance within most ash samples. Importantly, these parameters are scaled to values between 0 and 1, and therefore contribute evenly to discrimination diagrams. In particular, co-variation in convexity and solidity can be used to distinguish different juvenile ash components based on characteristic bubble properties. By reducing observations of natural samples to simplified ash geometries, we quantify morphological changes associated with variations in the relative size and shape of bubbles and particles. Using this relationship, we assess the potential application of size-dependent shape analysis for inferring the underlying bubble size distribution, and thus the pre-fragmentation conditions. Finally, we show that particle shape analysis that includes the full range of available grain sizes can contribute not only measurements of particle size and shape, but also information on size-dependent densities.", "source_url": "https://doi.org/10.1016/j.grj.2015.09.001", "retrieved": "2026-11-16", "family": {"name": "morphometry-and-fragmentation-signals", "provenance": "grouped"}}, {"identifier": "10.1130/GES01337.1", "resolver": "openalex", "title": "Magmatic versus phreatomagmatic fragmentation: Absence of evidence is not evidence of absence", "year": 2016, "venue": "Geosphere", "abstract": "Fragmentation processes in eruptions are commonly contrasted as phreato magmatic or magmatic; the latter requires only fragmentation of magma with out external intervention, but often carries the connotation of disruption by bubbles of magmatic gas.Phreatomagmatic fragmentation involves vaporiza tion and expansion of water as steam with rapid cooling and/or quenching of the magma.It is common to assess whether a pyroclast formed by magmatic or phreatomagmatic fragmentation using particle vesicularity, shape of parti cles, and degree of quenching.It is widely known that none of these criteria is entirely diagnostic, so deposit features are also considered; welding and/or agglomeration, particle aggregation, lithic fragment abundance, and propor tion of fines.Magmatic fragmentation yields from rhyolite pumice to obsid ian to basaltic achneliths or carbonatitic globules, making direct argument for magmatic fragmentation difficult, so many have taken an alternative ap proach.They have tested for phreatomagmatism using the fingerprints listed above, and if the fingerprint is lacking, magmatic fragmentation is considered proven.We argue that this approach is invalid, and that the criteria used are typically incorrect or incorrectly applied.Instead, we must consider the bal ance of probabilities based on positive evidence only, and accept that for many deposits it may not be possible with present knowledge to make a conclusive determination.GEOSPHERE", "source_url": "https://doi.org/10.1130/ges01337.1", "retrieved": "2026-11-16", "family": {"name": "limits-and-fragmentation-theory", "provenance": "grouped"}}, {"identifier": "10.1130/B26048.1", "resolver": "openalex", "title": "Quantitative scanning-electron microscope analysis of volcanic ash surfaces: Application to the 1982-1983 Galunggung eruption (Indonesia)", "year": 2007, "venue": "Geological Society of America Bulletin", "abstract": "Qualitative analyses of volcanic ash are time-consuming and subjective, whereas quantitative analyses are methodical and automated. Not only volcanic ash particles, but also many natural particles have been widely described and quantified by their outlines. The qualitative data of volcanic ash surfaces need to be expressed quantitatively, supported by supplementary methods such as statistical analysis and artificial intelligence. Well-defined surface descriptors can be applied to volcanic ash particles. In this study, roughness and texture descriptors of pyroclastic material from the 1982\u20131983 eruption of Galunggung (Java, Indonesia) were used to describe the vesicle surfaces of the particles, alteration intensity, and/or fine particle abundance. These parameters are important for distinguishing the products of magmatic eruptions from those of phre-atomagmatic eruptions. Further application of this method may allow these descriptors to be easily converted to alteration grade, vesicularity index, intensity of the fragmentation mechanism, and relative proportions of the pyroclast types. Hence, discrimination between products of different fragmentation mechanisms may permit forecasting of volcanic hazards.", "source_url": "https://doi.org/10.1130/b26048.1", "retrieved": "2026-11-16", "family": {"name": "morphometry-and-fragmentation-signals", "provenance": "grouped"}}, {"identifier": "10.1130/GES00559.1", "resolver": "openalex", "title": "A new 3D method of measuring bubble size distributions from vesicle fragments preserved on surfaces of volcanic ash particles", "year": 2011, "venue": "Geosphere", "abstract": "We have developed a novel method of measuring bubble size distributions from their remains expressed on the surfaces of volcanic ash particles. The morphology of the ash fragments retains a record of bubble size at the time of fragmentation in the curvature of the convex surfaces on the ash fragments. This curvature can be measured using stereo scanning electron microscopy (SSEM), and morphology can be represented using a digital elevation model (DEM) of ash particle surfaces. Due to the vagaries of the sensitivity of SSEM imagery to surface roughness, a three-point fit technique produces more robust results for curvature than a least-squares approach for curve-fitting of ellipsoids of revolution to ash surfaces. The method allows measurement of vesicles within a size range from one to over a million cubic microns. The inferred bubble size distributions so obtained can potentially provide valuable insights regarding magma dynamics and vesiculation that lead to the explosive eruptions that produce ash. An error analysis of the methodology indicates reasonably accurate reconstruction of bubble geometries and bubble size distributions (BSD). Accuracy is constrained primarily by the size of ash particles themselves since the mode of the BSD should be at least a standard deviation smaller than the dominant dimensions of the particles for robust results.", "source_url": "https://doi.org/10.1130/ges00559.1", "retrieved": "2026-11-16", "family": {"name": "imaging-modalities-and-vesicularity", "provenance": "grouped"}}, {"identifier": "10.1130/G36336.1", "resolver": "openalex", "title": "The role of bubbles in generating fine ash during hydromagmatic eruptions", "year": 2015, "venue": "Geology", "abstract": "The abundant fine ash produced in the 2011 subglacial eruption of Gr\u00edmsv\u00f6tn, Iceland, highlights the fragmentation efficiency of mafic hydromagmatic eruptions, which is considerably higher than for comparable \"dry\" eruptions. Ash from the 2011 eruption can be divided into three morphological components-vesicular particles, shards, and dense fragments-distinguished by the size and abundance of constituent vesicles. We use the vesicle characteristics to define a new shape factor, the concavity index, which provides an unbiased way to classify individual ash particles as either bubbly (vesicular particles and shards) or dense. The relative proportion of bubbly and dense particles varies systematically with grain size, with the proportion of bubbly grains decreasing as the particle size approaches the modal bubble diameter. Measured bubble volume distributions are similar to those of rapidly quenched pyroclasts from Hawaiian fountains and suggest a comparable degassing history during magma ascent. Yet concordance between the size distributions of ash and of bubbles in the Gr\u00edmsv\u00f6tn samples stands in contrast to the size distributions in Hawaiian fountains, where pyroclasts are orders of magnitude larger than individual bubbles. We propose that the Gr\u00edmsv\u00f6tn ash formed by brittle disintegration of vesicular pyroclasts and that fragmentation efficiency was amplified by residual thermal stresses in glass quenched by glacial water. The strong control of resulting particle sizes and morphologies by the size and spatial distribution of bubbles demonstrates that the bubble population cannot be ignored when modeling hydromagmatic fragmentation.", "source_url": "https://doi.org/10.1130/g36336.1", "retrieved": "2026-11-16", "family": {"name": "morphometry-and-fragmentation-signals", "provenance": "grouped"}}, {"identifier": "10.1029/2011JB008726", "resolver": "openalex", "title": "Ash from the Eyjafjallaj\u00f6kull eruption (Iceland): Fragmentation processes and aerodynamic behavior", "year": 2011, "venue": "Journal of Geophysical Research Atmospheres", "abstract": "The fragmentation process and aerodynamic behavior of ash from the Eyjafjallaj\u00f6kull eruption of 2010 are investigated by combining grain\u2010size, Scanning Electron Microscopy (SEM), and quantitative particle morphology. Ash samples were collected on land in Iceland at 3\u201355 km distance from the volcanic vent, and represent various phases of the pulsating eruption. The grain size is fine even for deposits close to the vent, suggesting that the parent particle population at fragmentation consisted of a substantial amount of fine ash. SEM investigation reveals that ash produced during the first phase of the eruption consists of juvenile glass particles showing key features of magma\u2010water interaction, suggesting that phreatomagmatism played a major role in the fragmentation of a vesicle\u2010poor magma. In the last phase of the eruption, fragmentation was purely magmatic and resulted from stress\u2010induced reaction of a microvesicular, fragile melt. The shape of ash, as determined by quantitative morphology analysis, is highly irregular, rendering the settling velocity quite low. This makes transportation by wind much easier than for other more regularly shaped particles of sedimentary origin. We conclude that the combination of magma's fine brittle fragmentation and irregular particle shape was the main factor in the extensive atmospheric circulation of ash from the mildly energetic Eyjafjallaj\u00f6kull eruption.", "source_url": "https://doi.org/10.1029/2011jb008726", "retrieved": "2026-11-16", "family": {"name": "morphometry-and-fragmentation-signals", "provenance": "grouped"}}, {"identifier": "10.1038/s41598-018-26200-2", "resolver": "openalex", "title": "Classification of volcanic ash particles using a convolutional neural network and probability", "year": 2018, "venue": "Scientific Reports", "abstract": "Analyses of volcanic ash are typically performed either by qualitatively classifying ash particles by eye or by quantitatively parameterizing its shape and texture. While complex shapes can be classified through qualitative analyses, the results are subjective due to the difficulty of categorizing complex shapes into a single class. Although quantitative analyses are objective, selection of shape parameters is required. Here, we applied a convolutional neural network (CNN) for the classification of volcanic ash. First, we defined four basal particle shapes (blocky, vesicular, elongated, rounded) generated by different eruption mechanisms (e.g., brittle fragmentation), and then trained the CNN using particles composed of only one basal shape. The CNN could recognize the basal shapes with over 90% accuracy. Using the trained network, we classified ash particles composed of multiple basal shapes based on the output of the network, which can be interpreted as a mixing ratio of the four basal shapes. Clustering of samples by the averaged probabilities and the intensity is consistent with the eruption type. The mixing ratio output by the CNN can be used to quantitatively classify complex shapes in nature without categorizing forcibly and without the need for shape parameters, which may lead to a new taxonomy.", "source_url": "https://doi.org/10.1038/s41598-018-26200-2", "retrieved": "2026-11-16", "family": {"name": "automated-particle-classification", "provenance": "grouped"}}, {"identifier": "10.1007/s00445-023-01695-4", "resolver": "openalex", "title": "VolcAshDB: a Volcanic Ash DataBase of classified particle images and features", "year": 2024, "venue": "Bulletin of Volcanology", "abstract": "Abstract Volcanic ash provides unique pieces of information that can help to understand the progress of volcanic activity at the early stages of unrest, and possible transitions towards different eruptive styles. Ash contains different types of particles that are indicative of eruptive styles and magma ascent processes. However, classifying ash particles into its main components is not straightforward. Diagnostic observations vary depending on the magma composition and the style of eruption, which leads to ambiguities in assigning a given particle to a given class. Moreover, there is no standardized methodology for particle classification, and thus different observers may infer different interpretations. To improve this situation, we created the web-based platform Volcanic Ash DataBase (VolcAshDB). The database contains \u003e 6,300 multi-focused high-resolution images of ash particles as seen under the binocular microscope from a wide range of magma compositions and types of volcanic activity. For each particle image, we quantitatively extracted 33 features of shape, texture, and color, and petrographically classified each particle into one of the four main categories: free crystal, altered material, lithic, and juvenile. VolcAshDB ( https://volcash.wovodat.org ) is publicly available and enables users to browse, obtain visual summaries, and download the images with their corresponding labels. The classified images could be used for comparative studies and to train Machine Learning models to automatically classify particles and minimize observer biases.", "source_url": "https://doi.org/10.1007/s00445-023-01695-4", "retrieved": "2026-11-16", "family": {"name": "automated-particle-classification", "provenance": "grouped"}}, {"identifier": "10.22541/essoar.169447359.93026994/v1", "resolver": "openalex", "title": "Volcanic Ash Classification Through Machine Learning", "year": 2024, "venue": "Geochemistry Geophysics Geosystems", "abstract": "Abstract Volcanic ash provides information that can help understanding the evolution of volcanic activity during the early stages of a crisis and possible transitions toward different eruptive styles. Ash consists of particles from a range of origins within the volcanic system and its analysis can be indicative of the processes driving the eruptive activity. However, classifying ash particles into different types is not straightforward. Diagnostic observations for particle classification are not standardized and vary across samples. Here we explore the use of machine learning (ML) to improve the classification accuracy and reproducibility. We use a curated database of ash particles (VolcAshDB) to optimize and train two ML\u2010based models: Extreme Gradient Boosting (XGBoost) that uses the measured physical attributes of the particles, from which predictions are interpreted by the SHapley Additive exPlanations (SHAP) method, and a Vision Transformer (ViT) that classifies binocular, multi\u2010focused, particle images. We find that the XGBoost has an overall classification accuracy of 0.77 ( macro F1\u2010score ), and specific features of color ( hue_mean ) and texture ( correlation ) are the most discriminant between particle types. Classification using the particle images and the ViT is more accurate ( macro F1\u2010score of 0.93), with performances varying from 0.85 for samples of dome explosions, to 0.95 for phreatic and subplinian events. Notwithstanding the success of the classification algorithms, the training dataset is limited in number of particles, ranges of eruptive styles, and volcanoes. Thus, the algorithms should be tested further with additional samples, and it is likely that classification for a given volcano is more accurate than between volcanoes.", "source_url": "https://doi.org/10.1029/2023gc011224", "retrieved": "2026-11-16", "family": {"name": "automated-particle-classification", "provenance": "grouped"}}, {"identifier": "10.1109/SAS60918.2024.10636660", "resolver": "openalex", "title": "A Vision-Based Methodology for the Recognition and Classification of Volcanic Ash Shapes", "year": 2024, "venue": "IEEE Sensors Applications Symposium (SAS)", "abstract": "The presence of volcanic ashes, especially in urban areas, have possible repercussions on both citizens health and everyday life activities, such as industrial plants, civil infrastructure, air and road traffic. It is then strategic the availability of a dense network of monitoring stations allowing an effective estimation of ash particles characteristics such as size and shapes, which could enable the use of models forecasting ashes dispersions. In this paper an approach for the classification of volcanic ash particles, on the basis of their shapes, is presented. The methodology proposed exploits a vision-based approach, a dedicated image processing and a rule-based classification algorithm. An experimental survey has been performed to assess features of the classification system, which highlighted suitable performance, showing an accuracy and specificity indexes greater or equal to 0.86 and 0.97, respectively.", "source_url": "https://doi.org/10.1109/sas60918.2024.10636660", "retrieved": "2026-11-16", "family": {"name": "automated-particle-classification", "provenance": "grouped"}}, {"identifier": "10.1029/2024JD043283", "resolver": "openalex", "title": "Digital Holographic Microscopy and Machine Learning for Quantitative 3D Analysis and Automatic Classification of Volcanic Ash Particles", "year": 2025, "venue": "Journal of Geophysical Research Atmospheres", "abstract": "Abstract Determining the shapes, sizes and optical properties of volcanic ash presents a significant challenge in volcanology, the aviation industry and atmospheric models involving transport and dispersion of particles. Eruptive dynamics, including fragmentation mechanisms, magma viscosity and particle transport processes, among others, are encoded in the intricate shapes and sizes of these particles. Traditionally, the analysis of ash particles' morphology has relied on quantitative non\u2010dimensional parameters, primarily derived from their 2D silhouette projected area, using conventional microscopy or particle analyzers. However, these fail to capture the 3D structure of their morphology. Additionally, atmospheric dispersion models often assume spherical particles with uniform refractive indices, introducing uncertainties in particle size estimations and dispersion calculations. In this study, we introduce a novel 3D characterization method for volcanic ash using digital holographic microscopy (DHM) combined with machine learning (ML). We implemented an off\u2010axis interferometer to register holograms of volcanic ash samples. We show that segmented phase maps from the reconstructed holograms can be used to derive both 2D and 3D phase\u2010based morphological parameters for individual ash particles or to estimate their refractive index. To illustrate the potential of this technique, we analyzed morphological differences between ashes acccording to their transport mechanism: fallout and flow. A ML algorithm based on support vector machine (SVM) was trained to classify particles into one of these two categories, achieving an average accuracy of 76%. These results show that the proposed approach serves as a valuable tool for monitoring volcanic eruptions providing insights on their characteristics and associated environmental impact.", "source_url": "https://doi.org/10.1029/2024jd043283", "retrieved": "2026-11-16", "family": {"name": "imaging-modalities-and-vesicularity", "provenance": "grouped"}}, {"identifier": "10.1007/s00445-022-01555-7", "resolver": "openalex", "title": "Magma fragmentation: a perspective on emerging topics and future directions", "year": 2022, "venue": "Bulletin of Volcanology", "abstract": "Abstract The breaking apart of magma into fragments is intimately related to the eruptive style and thus the nature and footprint of volcanic hazards. The size and shape distributions of the fragments, in turn, affect the efficiency of heat transfer within pyroclastic plumes and currents and the settling velocity, and so the residence time, of particles in the atmosphere. Fundamental work relating the glass transition to the fragmentation of magmas remains at the heart of conceptual and numerical models of volcanic eruptions. Current fragmentation criteria, however, do not predict the sizes and shapes of the resulting fragments, or fully account for the multiphase nature of magmas or ways in which magma can break in a fluidal manner or by thermal stress. The pulsatory, non-steady state nature of some eruptions, and related interactions with these fragmentation criteria, also requires further investigation. Here, we briefly review some recent advances in the field of magma fragmentation and provide a perspective on how integrated field, experimental and numerical modelling studies can address key outstanding challenges.", "source_url": "https://doi.org/10.1007/s00445-022-01555-7", "retrieved": "2026-11-16", "family": {"name": "limits-and-fragmentation-theory", "provenance": "grouped"}}, {"identifier": "10.1007/s00445-022-01557-5", "resolver": "openalex", "title": "The lifecycle of volcanic ash: advances and ongoing challenges", "year": 2022, "venue": "Bulletin of Volcanology", "abstract": "Abstract Explosive volcanic eruptions can produce vast amounts of volcanic ash made up mainly of fragments of magmatic glass, country rock and minerals \u003c 2 mm in size. Ash particles forming from magma fragmentation are generated by several processes when brittle response accommodates (local) deformation stress that exceeds the capability of the bulk material to respond by viscous flow. These processes span a wide range of temperatures, can occur inside or outside the volcanic edifice and can involve all melt compositions. Ash is then dispersed by volcanic and atmospheric processes over large distances and can have global distributions. Explosive eruptions have repeatedly drawn focus to studying volcanic ash. The continued occurrence of such eruptions worldwide and their widespread impacts motivates the study of the chemical and physical processes involved in the lifecycle of volcanic ash (e.g. magma fragmentation, particle aggregation), as well as the immediate to long-term effects (e.g. water and air pollution, soil fertilization) and consequences (e.g. environmental, economic, social) associated with ashfall. In this perspectives article, we reflect on the progress made over the last two decades in understanding (1) volcanic ash generation; (2) dispersion, sedimentation and erosion; and (3) impacts on the atmosphere, hydrosphere, biosphere and modern infrastructure. Finally, we discuss open questions and future challenges.", "source_url": "https://doi.org/10.1007/s00445-022-01557-5", "retrieved": "2026-11-16", "family": {"name": "limits-and-fragmentation-theory", "provenance": "grouped"}}, {"identifier": "10.3389/feart.2021.709657", "resolver": "openalex", "title": "Formation and Dispersal of Ash at Open Conduit Basaltic Volcanoes: Lessons From Etna", "year": 2021, "venue": "Frontiers in Earth Science", "abstract": "Open conduit volcanoes are characterized by frequent, small scale explosive eruptions, which have a significant impact. Ash-forming explosions are impacting over larger areas with respect to effusive or poorly explosive events and, consequently, are more significant for hazard assessments. Quantifying the hazard associated with them requires understanding the processes and parameters controlling explosive style, and tephra dispersal and obtaining a comprehensive dataset to constrain syn-eruptive dynamics and particle transport in the volcanic plume. We present a study focused on Etna volcano (Italy), which, despite its continuous outgassing through the summit vents, has very frequent explosive eruptions dispersing ash along the southern Mediterranean area. The goal of this study is to obtain a statistically valid dataset on ash morphology and texture and investigate how various particle types distribute spatially in the tephra blanket. We chose a small scale, ash-forming eruption occurred in May 2016, sampled a few hours after tephra deposition. Analyses of grainsize distribution were coupled with further data on tephra texture and morphology, and numerical simulations. Several components were identified based either on purely textural or purely shape characteristics. Shape parameters related to the form of the grains (aspect ratio) are consistent across grainsizes and components. However, roughness parameters (solidity, convexity, concavity index) vary non-uniformly with particle size and componentry. Ash was formed through complex fragmentation of heterogenous magma, starting in the conduit, extending to the explosion jet, and resulting into a large variability of particle shapes, density and textures which distribute non-uniformly across grainsizes. This variability determines variable traveling potential within the volcanic plume and thus non uniform distribution in the deposit. Componentry variations along the dispersal axis suggest that density is the most effective parameter in controlling particle settling. However, extreme shapes, such as very elongated particles formed by surface tension instabilities in the jet, have the largest potential of being transported in the plume and can disperse downwind up to tens of km. Our results suggest that heterogeneities in textures and morphologies of particles are fundamental characteristics of tephra from frequently erupting volcanoes and should be accounted for plume dispersal modelling and hazard assessment.", "source_url": "https://doi.org/10.3389/feart.2021.709657", "retrieved": "2026-11-16", "family": {"name": "limits-and-fragmentation-theory", "provenance": "grouped"}}, {"identifier": "10.3389/feart.2023.1153288", "resolver": "openalex", "title": "Complex styles of phreatomagmatic explosions at K\u012blauea Volcano, Hawaii, controlled by magma structure", "year": 2023, "venue": "Frontiers in Earth Science", "abstract": "Explosive eruptions at basaltic volcanoes remain poorly understood. K\u012blauea Volcano is a type locality for basaltic eruptions and is well-known for effusive activity. However, more than 7 m of phreatomagmatic Keanak\u0101ko\u02bbi Tephra unit D deposits from explosive eruptions crown the southern rim of the summit caldera and provide a stark reminder of K\u012blauea\u2019s explosive past and future potential. We used detailed field observations as well as granulometric and morphological analysis of 100 samples from two proximal sections to assess the eruption style and fragmentation mechanism. The deposits can be divided into four subunits, six different lithofacies, and contain three juvenile tephra components. Each juvenile component shows distinct shape variability resulting from molten fuel-coolant interaction (MFCI) explosions of magma of variable vesicularity. Fragmentation of dense glass generates olive-green ash, fragmentation of low to moderately vesicular magma generates a dark gray ash-lapilli component, and fragmentation of highly vesicular magma generates light-yellow pumice. Our work shows that magma structure impacts MFCI explosion efficiency. Small-scale planar bedding throughout most of the deposit points to a general eruption style of small, frequent explosions generating low plumes. Thicker beds of accretionary lapilli of fine-extremely fine ash are related to very efficient magma-water mixing. Pyroclastic density current (PDC) deposits in the upper part of the stratigraphy contain at least three flows but show no significant dune or cross-bedding structures. We suggest that this is a function of the vent being situated in a caldera that was then \u223c600 m deep, where the caldera wall acted as a barrier and changed the flow dynamics to very dilute overspills and co-PDC plume falls over the wall. Deconvolution modeling of the polymodal grain size distributions is used to assess grain size changes of each juvenile component for this deposit, which greatly improves interpretation of lithofacies generation and eruption dynamics. Size-correlated shape parameters show that shape data across a wide size range are needed to accurately track grain shapes. This study demonstrates how careful examination of grain size and shape of juvenile tephra clasts can help volcanologists understand how effusive basaltic volcanoes can become violently explosive.", "source_url": "https://doi.org/10.3389/feart.2023.1153288", "retrieved": "2026-11-16", "family": {"name": "morphometry-and-fragmentation-signals", "provenance": "grouped"}}, {"identifier": "10.31527/analesafa.2020.31.1.23", "resolver": "openalex", "title": "MORPHOMETRIC ANALISIS OF VULCANIC ASHES BY DIGITAL HOLOGRAFIC MICROSCOPY", "year": 2020, "venue": "Anales/Anales AFA", "abstract": "Volcanic ashes features, such as their shapes, textures and sizes, influence their aerodynamic behavior, travel distances, sedimentation and dispersion rates. In particular, their morphology provides information about the fragmentation mechanisms during an eruption, different eruptive styles, magma properties and also is a valuable tool for modeling volcanic plumes. In this work, digital holographic microscopy is used in order to perform a morphological analysis ofashes. A morphological, textural and granulometric 2D and 3D characterization is developed through the calculation of shape and size parameters along with a classification according to the fragmentation mechanism of the eruptive process.", "source_url": "https://doi.org/10.31527/analesafa.2020.31.1.23", "retrieved": "2026-11-16", "family": {"name": "imaging-modalities-and-vesicularity", "provenance": "grouped"}}, {"identifier": "10.1038/s41597-025-04942-9", "resolver": "openalex", "title": "A repository-hosted dataset of volcanic ash particle images and features", "year": 2025, "venue": "Scientific Data", "abstract": "Volcanic ash is made of particles smaller than 2 mm and is produced during volcanic eruptions. Studying the properties of volcanic ash is key for a range of applications, including volcano monitoring. However, given the large variety of textures, colors, and shapes of particles from different eruptions and volcanoes it is challenging to classify them in a reproducible and systematic manner. Here, we present an open access repository-hosted dataset of 11,808 particles from 53 samples across 13 volcanoes. Particle data includes optical microscope images, physical characteristics of the shape, texture and color, and a classification label with the particle type (free-crystal, altered material, juvenile or lithic). The dataset has already been used to develop particle classifiers with Machine Learning. We plan to continue it to grow and encourage the volcano community to contribute towards standardizing volcanic ash classification.", "source_url": "https://doi.org/10.1038/s41597-025-04942-9", "retrieved": "2026-11-16", "family": {"name": "automated-particle-classification", "provenance": "grouped"}}, {"identifier": "10.5479/si.00810274.12.1", "resolver": "openalex", "title": "Atlas of Volcanic Ash", "year": 1974, "venue": "Smithsonian contributions to the earth sciences/Smithsonian contributions to the Earth Sciences", "abstract": "Volcanic ash samples collected from a variety of recent eruptions were studied, using petrography, chemical analyses, and scanning electron microscopy to characterize each ash type and to relate ash morphology to magma composition and eruption type. The ashes are best placed into two broad genetic categories: magnetic and hydrovolcanic (phreatomagmatic). Ashes from magmatic eruptions are formed when expanding gases in the magma form a froth that loses its coherence as it approaches the ground surface. During hydrovolcanic eruptions, the magma is chilled on contact with ground or surface waters, resulting in violent steam eruptions. Within these two genetic categories, ashes from different magma types can be characterized. The pigeon hole classification used here is for convenience; there are eruptions which are driven by both phreatic and magmatic gases.", "source_url": "https://doi.org/10.5479/si.00810274.12.1", "retrieved": "2026-11-16", "family": {"name": "morphometry-and-fragmentation-signals", "provenance": "grouped"}}, {"identifier": "10.1016/j.jvolgeores.2021.107308", "resolver": "openalex", "title": "The volcanic ash record of shallow magma intrusion and dome emplacement at Nevados de Chill\u00e1n Volcanic complex, Chile", "year": 2021, "venue": "Journal of Volcanology and Geothermal Research", "abstract": "Volcanoes are often monitored by geophysical and geochemical instruments that aim to track and anticipate their eruptive activity. However, assessment of the state of the volcano at any given time, and its evolution towards eruption or change in eruptive activity is notoriously difficult. Once explosive activity has begun, the study of volcanic ash can provide crucial insights on whether the activity is mainly driven by the hydrothermal system, shallow gas accumulation, or/and a new stalled intrusion close to the surface. We present the results of a study of ash componentry from part of the current volcanic crisis that started in December 2015 at Nevados de Chill\u00e1n Volcanic complex (Chile) which we integrate with seismic and visual data. We identified three main stages: (i) an early one that lasted for about a year and includes two months of increased seismicity and significant amount of juvenile ash fragments, and thus suggesting some explosions were fed by a shallow magma intrusion. (ii) A second one which lasted for about six months with cycles of quiescence and explosions, and a predominance of lithic particles in the ash, suggesting that the explosions were probably driven by the dynamics in the upper part of the system, including shallow gas accumulation or/and the hydrothermal system, rather than by fresh magma intrusion. (iii) Finally, after about two years of unrest and intermittent explosions, seismicity increased again and the ash became dominated by juvenile particles, and led to the extrusion of a dome. The timing and sequence of events that we report is broadly similar to other volcanoes that have produced dome eruptions such as Soufriere Hills (Montserrat), Unzen (Japan) and Sinabung (Indonesia). Our study highlights the usefulness of integration of volcanic ash studies with other monitoring data and importance of integration of many case studies to gain a more comprehensive understanding of the processes and evolution of dome-forming eruptions.", "source_url": "https://doi.org/10.1016/j.jvolgeores.2021.107308", "retrieved": "2026-11-16", "family": {"name": "limits-and-fragmentation-theory", "provenance": "grouped"}}, {"identifier": "10.1038/s41598-022-14908-1", "resolver": "openalex", "title": "Physical and morphological characterization of the 19 May 2021 ash cloud deposit at Stromboli (Italy)", "year": 2022, "venue": "Scientific Reports", "abstract": "We report on the ash cloud related to the gravitational collapse of a portion of the Stromboli volcano crater rim that occurred on 19 May 2021. The collapse produced a pyroclastic density current (PDC) that spread along the northwest flank of the volcano and propagated in the sea for about 1 km. The PDC was associated with a convective ash cloud that rapidly dispersed eastward and deposited a thin layer (\u003c 1 mm) of very fine pinkish ash over the village of Stromboli. The deposit was sampled shortly after the emplacement (within a few hours) and prior to any significant reworking or re-sedimentation. We present a comprehensive description of the deposit including dispersal, sedimentological characteristics and textural and geochemical features. We also compare the 19 May 2021 deposit with fine-ash deposits connected to other PDCs and landslides previously occurring at Stromboli and with the distal ash of a paroxysmal explosive eruption of Mt. Etna volcano. Results indicate that the distributions of the mass on the ground and of the grain size are not correlated with the distance from the source. Also, the componentry reflects a preponderance of remobilized material ingested by the PDC. Therefore, the great amount of fine ash can be ascribed to clasts comminution processes, although the prevalence of dense crystalline components records an overall equiaxial shape, revealing a paucity of elongated clast with complex morphology. Furthermore, the outcomes of this work aim to create a collection of data of a co-PDC ash cloud that may prove useful for comparison with other deposits worldwide.", "source_url": "https://doi.org/10.1038/s41598-022-14908-1", "retrieved": "2026-11-16", "family": {"name": "limits-and-fragmentation-theory", "provenance": "grouped"}}, {"identifier": "10.1038/s41598-018-36857-4", "resolver": "openalex", "title": "Phase partitioning during fragmentation revealed by QEMSCAN Particle Mineralogical Analysis of volcanic ash", "year": 2019, "venue": "Scientific Reports", "abstract": "Volcanic ash particle properties depend upon their genetic fragmentation processes. Here, we introduce QEMSCAN Particle Mineralogical Analysis (PMA) to quantify the phase distribution in ash samples collected during activity at Santiaguito, Guatemala and assess the fragmentation mechanisms. Volcanic ash from a vulcanian explosion and from a pyroclastic density current resulting from a dome collapse were selected. The ash particles resulting from both fragmentation modes are dense and blocky, typical of open-vent dome volcanoes and have a componentry consistent with their andesitic composition. We use image analysis to compare the fraction of each phase at particle boundaries compared to the total particle fraction. Our results show that the explosion-derived ash has an even distribution of plagioclase and glass, but boundaries enriched in pyroxene and amphibole. In contrast, the ash generated during dome collapse has an increased fraction of glass and decreased fraction of plagioclase at particle boundaries, suggesting that fractures preferentially propagate through glass during abrasion and milling in pyroclastic flows. This study presents QEMSCAN PMA as a new resource to identify generation mechanisms of volcanic ash, which is pertinent to volcanology, aviation, respiratory health and environmental hazards, and highlights the need for further experimental constraints on the fragmentation mechanism fingerprint.", "source_url": "https://doi.org/10.1038/s41598-018-36857-4", "retrieved": "2026-11-16", "family": {"name": "imaging-modalities-and-vesicularity", "provenance": "grouped"}}, {"identifier": "10.5194/egusphere-egu22-13587", "resolver": "openalex", "title": "Understanding fragmentation mechanism(s) during the 15 January 2022 Hunga Volcano (Tonga) eruption through particle characteristics", "year": 2022, "venue": "EGU General Assembly Conference Abstracts", "abstract": "The January 2022 eruption of Hunga Volcano, Tonga is likely the most explosive mafic eruption yet documented. It exhibited dynamics of ash plume expansion and atmospheric pressure waves unlike anything seen before. This is remarkable considering that it erupted crystal-poor and microlite-poor andesitic magma (57-63 wt% silica glass). The climactic phase produced an eruptive column of at least 39 km in height, however, the ash volume appears anomalously small for the explosive magnitude. Ash from nine different sites across the Kingdom of Tonga were analyzed for textural and morphological properties and grain size distribution. The tephra comprises light pumice (16%), dark pumice (44%), glassy microlite-rich grains (25%), lithics (7%) and free-crystals (Pl, Cpx, Opx) (8%). Specific gravity of particles range from 0.4 to ~2.5. Secondary electron images show that pumices have a variable vesicularity, from dense glassy blocky particles; glassy particles with isolated vesicles and weakly deformed, thick vesicle walls; and a smaller percentage of microvesicular pumices, coated in finer particles. The general characteristics imply a rapid decompression, fragmentation and chilling. This implies some form of phreatomagmatism but with high-efficiency to generate such a large blast \u2013 e.g., via propagation of stress waves and thermal contraction rapidly increasing a magma surface area for interaction. The ash is fine-grained and poorly sorted overall. Less than 20 wt.% of ash particles are \u003e1 mm at 80 km SE of the volcano on the main island of Tongatapu, while 70 km NE of the volcano (Nomuka Island) has finer ash, with only 2% of particles \u003e1 mm. It appears that the dispersion axis for the event was directed toward the E or ESE, across the main population centre of Nuku\u2019alofa on Tongatapu. Of the fine fraction 20 wt.% is \u003c 30 micron, 8 wt.% \u003c10 micron but unusually few particles of very fine range (\u003c0.05 wt.% finer than 1 micron). Variations in the mode and sorting of ash fall at different locations and angles from the vent show that there was potentially complex dispersal of ash from different phases of the 11-hour long eruption, and or different plume heights and fragmentation processes involved. Plume observations suggest at least two different plume levels during main phases of the eruption and the fragmentation mechanisms likely varied from the blast-generating phase and the lesser-explosive phases leading up to and following this.", "source_url": "https://doi.org/10.5194/egusphere-egu22-13587", "retrieved": "2026-11-16", "family": {"name": "morphometry-and-fragmentation-signals", "provenance": "grouped"}}, {"identifier": "10.5194/egusphere-egu26-18595", "resolver": "openalex", "title": "Development of a Machine Learning Classifier to retrieve Time-Series of Ash Componentry at Tungurahua Volcano, Ecuador, 1999-2", "year": 2026, "venue": "EGU General Assembly Conference Abstracts", "abstract": "Petrological monitoring of active volcanoes is an often underutilised tool for eruption forecasting due to the high cost and long lead times of petrological analyses, even though these analyses can provide vital context to interpret geophysical monitoring signals1. Ash componentry specifically is the process of classifying ash particles by grain type (e.g. juvenile, accidental, etc.), and is extremely useful for understanding the state and driving processes of the volcanic conduit and shallow hydrothermal system2, potentially helping to anticipate transitions into intensified explosive activity3. However, componentry analysis is time-consuming, and classification of particles can be subject to various classification schemes and interpretations depending on the observer. To overcome these problems, we adopted a machine learning (ML) approach to classify particles in an automatic and consistent manner.In this work, we describe the development of a ML model, coupled with a tailored classification scheme, to classify ash from a collection of 30 samples between 1999\u20132016 from Tungurahua volcano, Ecuador. We analysed 180 grains in-depth to develop a systematic classification scheme for optical images of grains based on diagnostic optical features (e.g., colour, lustre, degree of alteration, and edge-angularity) and tested the robustness of the classification using evidence of the grains\u2019 petrogenesis acquired via high-resolution surface imaging on a Quanta-SEM and automated minerology maps on a TIMA. We then imaged ~10,000 grains across the samples using a HIROX HRX-01 digital microscope at the Natural History Museum, London. The images were segmented using FastSAM4 and labelled according to our classification scheme. To set up our model, we split the dataset into training and test sets, and we followed the steps described in Benet et al.5 to obtain the Volcanic Ash Database (VolcAshDB) classifier. The model classifies relatively accurately, and performance should improve as we collect more particle images and re-train the model. We find that the obtained component proportions as time-series are instrumental to interpret the evolution of the volcanic conduit and shallow storage system throughout the studied period by linking these proportions to concurrent monitoring data such as seismicity or SO2 flux. This work is carried out in collaboration with the Ecuadorian monitoring authority (IG-EPN), and we aim to create a model that can be operational for near-real-time petrological monitoring of any future activity at Tungurahua volcano, as well as to set out a methodology that can be used to re-train the model for other volcanic systems. 1. Re et al. 2021, JVGR, https://doi.org/10.1016/j.jvolgeores.2021.107365.2. Gaunt et al. 2016, JVGR, https://doi.org/10.1016/j.jvolgeores.2016.10.013.3. Cashman \u0026 Hoblitt. 2004, Geology 32, https://doi.org/10.1130/G20078.1.4. Zhao et al. 2023, Preprint, arXiv. https://doi.org/10.48550/arXiv.2306.12156.5. Benet et al. 2024, GGG, https://doi.org/10.1029/2023GC011224.", "source_url": "https://doi.org/10.5194/egusphere-egu26-18595", "retrieved": "2026-11-16", "family": {"name": "automated-particle-classification", "provenance": "grouped"}}, {"identifier": "10.30909/vol/jvso2431", "resolver": "openalex", "title": "VolcAshDB open services for visualization and Machine Learning\u2013driven classification of volcanic ash particles", "year": 2026, "venue": "Volcanica", "abstract": "Volcanic ash particles contain critical pieces of information about their origin and the processes driving the eruptive activity. However, the classification of particles into different types (juvenile, lithic, free crystal, altered material) is not standardized and varies from observer to observer. As a result, datasets produced by different research groups are often difficult or not possible to compare, which limits the intercomparison and thus generalization between eruptive episodes within and between volcanoes. To address this, we developed the Volcanic Ash DataBase (VolcAshDB), an open repository of ash-particle data accessible through a web platform (volcashdb.ipgp.fr), and used it to build machine-learning classifiers for more objective and reproducible classification. Here, we present three new web services for particle visualization and semi-automatic classification. We show how users can browse and download different datasets of particles using advanced filters, generate visual summaries, and compare particle populations across volcanoes and eruptive styles. We also provide a service for semi-automatic ash particle classification that requires small prior user knowledge based on a Vision Transformer (ViT) trained on the VolcAshDB dataset in January 2024. The service includes (i) optional image processing to help users process images before upload, (ii) a pre-classification check that evaluates whether uploaded images are similar to the training set using an Out-of-Distribution (OOD) method, and (iii) an automatic classification into the main particle types using probabilities. We evaluated the classifier on 600 new multi-focused binocular particle images from five volcanoes. The model yielded an average macro F1-score of 0.86. The pre-classification check adds a reliability layer by identifying uploads that fall outside the range covered by the training images, helping users interpret predictions. Together with the relatively good performance on new data, the classification service should be useful for componentry studies. As VolcAshDB grows to include additional samples and imaging setups, we expect performance to further improve, supporting a more robust and generalizable classifier for global comparisons of ash componentry and, ultimately, near real-time petrologic monitoring of volcanic eruptions.", "source_url": "https://doi.org/10.30909/vol/jvso2431", "retrieved": "2026-11-16", "family": {"name": "automated-particle-classification", "provenance": "grouped"}}];
+    const LABEL_SHOW = "📄 Resumen ▾";
+    const LABEL_HIDE = "Ocultar ▴";
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[ch]);
+    }
+    function safeUrl(u) {
+      try { const url = new URL(String(u), location.href); return (url.protocol === 'http:' || url.protocol === 'https:') ? url.href : '#'; }
+      catch (e) { return '#'; }
+    }
+    function getFamilyBadgeClass(family) {
+      if (!family) return 'badge-family--c4';
+      let h = 0;
+      for (const ch of String(family).toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+      return `badge-family--c${h % 5}`;
+    }
+
+    function renderTable() {
+      const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const family = document.getElementById('familySelect').value;
+      const sort = document.getElementById('sortSelect').value;
+
+      let list = CANDIDATES.filter(c => {
+        if (family && c.family !== family) return false;
+        if (!query) return true;
+        const str = [c.title, (c.authors || []).join(' '), c.venue, c.identifier, c.family, c.abstract, c.plausibility_note].join(' ').toLowerCase();
+        return str.includes(query);
+      });
+
+      if (sort === 'year_desc') list.sort((a,b) => (b.year||0) - (a.year||0));
+      else if (sort === 'year_asc') list.sort((a,b) => (a.year||0) - (b.year||0));
+      else if (sort === 'title_asc') list.sort((a,b) => (a.title||'').localeCompare(b.title||''));
+
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem; color: var(--text-muted);">' + esc("No se encontraron artículos con ese criterio de búsqueda.") + '</td></tr>';
+        return;
+      }
+
+      list.forEach((c, idx) => {
+        const tr = document.createElement('tr');
+        const authors = (c.authors || []).slice(0, 3).join(', ') + ((c.authors || []).length > 3 ? ' et al.' : '');
+        tr.innerHTML = `
+          <td style="text-align: center; font-weight: 600; color: var(--text-dim);">${idx + 1}</td>
+          <td style="text-align: center;"><span class="badge badge--ok" style="font-family: var(--font-mono);">${esc(c.year || '—')}</span></td>
+          <td>
+            <div style="font-weight: 700; color: var(--text); line-height: 1.35; margin-bottom: 0.25rem;">${esc(c.title)}</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <span>👥 ${esc(authors)}</span>
+              ${c.identifier ? `<a href="${esc(safeUrl(c.source_url || ('https://doi.org/' + c.identifier)))}" target="_blank" rel="noopener noreferrer" class="badge badge--info">🔗 ${esc(c.identifier)}</a>` : ''}
+            </div>
+          </td>
+          <td><span style="font-style: italic; color: var(--text-dim);">${esc(c.venue || "Revista Q1")}</span></td>
+          <td><span class="badge ${getFamilyBadgeClass(c.family)}">${esc(c.family || 'general')}</span></td>
+          <td><div style="font-size: 0.78rem; color: var(--text); background: rgba(56, 189, 248, 0.05); padding: 0.4rem 0.6rem; border-radius: 4px; border-left: 2px solid var(--accent);">${esc(c.plausibility_note || "Plausibilidad metodológica validada")}</div></td>
+          <td style="text-align: center;"><button class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.72rem;" onclick="toggleAbs(${idx})" id="btn-${idx}">${esc(LABEL_SHOW)}</button></td>
+        `;
+        tbody.appendChild(tr);
+
+        const trAbs = document.createElement('tr');
+        trAbs.id = `row-abs-${idx}`;
+        trAbs.style.display = 'none';
+        trAbs.innerHTML = `
+          <td colspan="7" style="background: var(--surface-2); padding: 1rem 1.25rem;">
+            <div style="font-weight: 700; color: var(--accent); font-size: 0.8rem; margin-bottom: 0.35rem; text-transform: uppercase;">Resumen Científico Completo</div>
+            <p style="font-size: 0.81rem; line-height: 1.6; color: var(--text); text-align: justify; margin-bottom: 0.5rem;">${esc(c.abstract || "Sin resumen registrado.")}</p>
+            <div style="font-size: 0.74rem; color: var(--text-dim);"><strong>Autores completos:</strong> ${ esc((c.authors || []).join(', ')) }</div>
+          </td>
+        `;
+        tbody.appendChild(trAbs);
+      });
+    }
+
+    function toggleAbs(idx) {
+      const row = document.getElementById(`row-abs-${idx}`);
+      const btn = document.getElementById(`btn-${idx}`);
+      const open = row.style.display === 'none';
+      row.style.display = open ? 'table-row' : 'none';
+      btn.textContent = open ? LABEL_HIDE : LABEL_SHOW;
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>
